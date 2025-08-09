@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Portfólio | Ellen</title>
+</head>
+<body>
+    <div class="particulas"></div>
+
+    <nav class="navegacao">
+        <ul class="menu">
+            <li>
+                <a href="#inicio" class="menu-link">Início</a>
+            </li>
+            <li>
+                <a href="#sobre" class="menu-link">Sobre</a>
+            </li>
+            <li>
+                <a href="projetos" class="menu-link">Projetos</a>
+            </li>
+            <li>
+                <a href="#contatos" class="menu-link">Contatos</a>
+            </li>
+        </ul>
+
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+            <img src="./img/ellen-foto-blusa-azul.jpeg" alt="Foto de Ellen Melo" class="foto-perfil">
+            <h1>Ellen Melo</h1>
+            <p class="cabecalho-sub-titulo">Analyst Tech Support Cloud</p>
+    </main>
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Olá! Sou estudante do 2º período de Análise e Desenvolvimento de Sistemas pelo IFPE e atuo como Analista Técnica de Suporte em Cloud. Trabalho na manutenção e otimização de ambientes em nuvem (AWS, Azure e GCP), com experiência na detecção de vulnerabilidades, conformidade de segurança e resolução de problemas relacionados à conectividade, permissões, disponibilidade e performance. Sou apaixonada por garantir ambientes seguros, estáveis e eficientes.
+            </p>
+        </div>
+    </section>
+
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+        <div class="projetos-caixa">
+            <div class="Projetos-card">
+                <img src="./img/imagem-2.png" alt="Projeto 1" class="projetos-imagem">
+                <h3 class="info-projetos">E-commerce-bolo</h3>
+                <p class="paragrafo-projetos">Desenvolvi um e-commerce de vendas de bolos para o meu pai como projeto da faculdade. Foi meu primeiro projeto prático, no qual fui responsável pelo front-end e back-end, incluindo cadastro de produtos, carrinho e integração com pagamento. </p>
+            </div>
+        
+            <div class="Projetos-card">
+                <img src="./img/bus-c.jpeg" alt="Projeto 1" class="projetos-imagem">
+                <div classe="caixa-textos-projeto">
+                    <h3 class="info-projetos">Passagens
+    
+                    </h3>
+                    <p class="paragrafo-projetos">Desenvolvi um projeto web com análise de requisitos voltado à compra de bilhetes de transporte público. A proposta era oferecer uma plataforma acessível para aquisição e recarga de passagens, permitindo ao usuário comprar bilhetes com praticidade e preços acessíveis por meio de um sistema online.
+
+                    </p>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <Section id="contatos" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite sua Mensagem" rows="4" id="mensagem"></textarea>
+            </div>
+            <button type="submit" class="botao-form">Enviar Whatsapp</button>
+        </form>
+    </Section>
+
+    <script>
+
+        function enviarWhats(event){
+            event.preventDefault()
+
+            const nome = document.getElementById('nome').value;
+            const mensagem = document.getElementById('mensagem').value;
+            const telefone ='5581997526148';
+
+            const texto = `Olá! Me chamo ${nome}, ${mensagem}`
+            const msgFormatada = encodeURIComponent(texto)
+
+            const url = `https://whatsa.me/${telefone}/?t=${msgFormatada}`
+
+            window.open(url, '_blank')
+
+        }
+        
+
+    </script>
+
+</body>
+</html>
